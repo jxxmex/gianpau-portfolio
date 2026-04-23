@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Gian Paulie Chua | Aspiring Web Developer</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fef7fc 0%, #faeef5 100%);
+            font-family: 'Inter', sans-serif;
+            color: #2e2a33;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --rose-blush: #f8e4ee;
+            --dusty-rose: #c99eae;
+            --soft-mauve: #b28b9e;
+            --deep-plum: #5e3a4b;
+            --gold-accent: #d9b48b;
+            --cream-light: #fffafc;
+            --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(158, 110, 125, 0.05);
+            --shadow-hover: 0 20px 32px -12px rgba(94, 58, 75, 0.12);
+        }
+
+        .portfolio {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.8rem 4rem;
+        }
+
+        /* INDEX NAVIGATION (clickable!) */
+        .index-nav {
+            background: rgba(255, 250, 252, 0.96);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 0.7rem 2rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2.2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(201, 158, 174, 0.35);
+            position: sticky;
+            top: 1rem;
+            z-index: 100;
+        }
+
+        .index-link {
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            color: #7a5a6b;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 5px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            background: none;
+            border: none;
+        }
+
+        .index-link i {
+            margin-right: 8px;
+            font-size: 0.85rem;
+            color: var(--dusty-rose);
+        }
+
+        .index-link:hover {
+            color: #a25673;
+            border-bottom-color: #d9b48b;
+        }
+
+        .flourish {
+            text-align: center;
+            margin: 0.5rem 0 1.8rem;
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            color: var(--gold-accent);
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* sections */
+        .section-card {
+            background: var(--cream-light);
+            border-radius: 1.8rem;
+            padding: 2rem 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #f3e3ea;
+            margin-bottom: 2rem;
+        }
+
+        .section-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* PROFILE SECTION WITH CENTERED IMAGE */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-img-wrapper {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            box-shadow: 0 10px 25px rgba(94, 58, 75, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: #f8e4ee;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(94, 58, 75, 0.2);
+        }
+
+        .img-caption {
+            font-size: 0.7rem;
+            color: #b28b9e;
+            margin-top: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: #492e3b;
+            letter-spacing: -0.2px;
+            margin-bottom: 0.25rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #f3e4ec;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #8c6475;
+            margin-bottom: 0.8rem;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #b18597;
+            margin: 0.3rem 0 0.6rem;
+            border-left: none;
+            padding-left: 0;
+            text-align: center;
+        }
+
+        .institution {
+            font-size: 0.8rem;
+            background: #faf0f5;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            color: #6e4c5c;
+        }
+
+        .bio-text {
+            color: #4a3842;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin: 1rem 0 0;
+            text-align: left;
+        }
+
+        /* two-column layout for details and skills */
+        .details-skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f3e3ea;
+        }
+
+        .details-list {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        .details-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.9rem;
+            color: #3f2e38;
+            border-bottom: 1px dashed #f0dfe8;
+            padding-bottom: 0.6rem;
+        }
+
+        .details-list li i {
+            width: 26px;
+            color: var(--dusty-rose);
+            font-size: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #6b3e52;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-title i {
+            font-size: 1.2rem;
+            color: var(--gold-accent);
+        }
+
+        .skill-item {
+            margin-bottom: 1rem;
+        }
+
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #462e3a;
+        }
+
+        .skill-bar-bg {
+            height: 5px;
+            background: #eedde6;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #d9b48b, #c99eb0);
+            border-radius: 12px;
+        }
+
+        .fill-beginner {
+            width: 28%;
+        }
+
+        .simple-note {
+            font-size: 0.7rem;
+            background: #f9f0f5;
+            border-radius: 20px;
+            padding: 0.3rem 0.8rem;
+            display: inline-block;
+            margin-top: 0.8rem;
+            color: #977482;
+        }
+
+        .inspire-card {
+            background: #fef5f9;
+            border-radius: 1.8rem;
+            padding: 1.6rem 2rem;
+            border-left: 5px solid var(--gold-accent);
+            margin-bottom: 2rem;
+        }
+
+        .inspire-text {
+            font-size: 0.95rem;
+            color: #3f2a36;
+            line-height: 1.55;
+        }
+
+        .quote-icon {
+            font-size: 1.6rem;
+            color: #e0bfcf;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-simple {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            justify-content: space-between;
+        }
+
+        .contact-item {
+            background: #fcf5f9;
+            padding: 0.8rem 1.2rem;
+            border-radius: 2rem;
+            flex: 1;
+            min-width: 160px;
+            text-align: center;
+            border: 1px solid #f2e0ea;
+        }
+
+        .contact-item i {
+            font-size: 1.3rem;
+            color: #c99eae;
+            margin-right: 8px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #f2e2eb;
+            font-size: 0.7rem;
+            color: #ab8c9a;
+        }
+
+        @media (max-width: 750px) {
+            .details-skills-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .profile-img {
+                width: 130px;
+                height: 130px;
+            }
+            .portfolio {
+                padding: 1.3rem;
+            }
+            .index-nav {
+                gap: 1.2rem;
+                padding: 0.5rem 1rem;
+            }
+            .name {
+                font-size: 1.8rem;
+            }
+            .tagline {
+                font-size: 0.9rem;
+            }
+        }
+
+        .bg-dots {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.2;
+            background-image: radial-gradient(#cfaebe 1.2px, transparent 1.2px);
+            background-size: 28px 28px;
+        }
+
+        .accent-heart {
+            color: #e7b2c6;
+            font-size: 0.8rem;
+        }
+
+        .center-text {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="bg-dots"></div>
+<div class="portfolio">
+    <!-- INDEX NAVIGATION: clickable buttons -->
+    <div class="index-nav">
+        <button class="index-link" data-section="profile"><i class="fas fa-circle-user"></i> Profile</button>
+        <button class="index-link" data-section="skills"><i class="fas fa-code"></i> Skills</button>
+        <button class="index-link" data-section="inspiration"><i class="fas fa-heart"></i> Inspiration</button>
+        <button class="index-link" data-section="contact"><i class="fas fa-id-card"></i> Contact</button>
+    </div>
+    <div class="flourish">
+        <span>✦  personal portfolio  ✦</span>
+    </div>
+
+    <!-- PROFILE SECTION (with centered image) -->
+    <div id="profile" class="section-card">
+        <!-- Centered profile image & name -->
+        <div class="profile-header">
+            <div class="profile-img-wrapper">
+                <img src="profile.jpg" alt="Gian Paulie O. Chua" class="profile-img" onerror="this.onerror=null; this.src='https://via.placeholder.com/160x160?text=Gian+Paulie'; this.style.objectFit='cover';">
+                <div class="img-caption">
+                    <i class="fas fa-camera"></i> Gian Paulie O. Chua
+                </div>
+            </div>
+            <div class="badge"><i class="fas fa-laptop-code"></i> aspiring web developer & BSIT student</div>
+            <h1 class="name">Gian Paulie O. Chua</h1>
+            <div class="tagline">✦ crafting digital experiences with code ✦</div>
+            <div class="center-text">
+                <div class="institution">
+                    <i class="fas fa-university"></i> Our Lady of The Sacred Heart College of Guimba Inc.
+                </div>
+            </div>
+        </div>
+
+        <!-- Bio text -->
+        <div class="bio-text">
+            I am currently a student pursuing Bachelor of Science in Information Technology at Our Lady of the Sacred Heart College. 
+            I have a strong passion for technology and how it shapes the world around us. I enjoy learning new skills and exploring 
+            different areas of computing, especially web development and programming.
+        </div>
+
+        <!-- Two columns: Personal Details (left) + Beginner Skills (right) -->
+        <div class="details-skills-grid">
+            <!-- LEFT COLUMN: Personal Details -->
+            <div>
+                <div class="section-title">
+                    <i class="fas fa-user-pen"></i> Personal Details
+                </div>
+                <ul class="details-list">
+                    <li><i class="fas fa-user-circle"></i> <strong>Full name:</strong> Chua, Gian Paulie O.</li>
+                    <li><i class="fas fa-cake-candles"></i> <strong>Age:</strong> 19</li>
+                    <li><i class="fas fa-envelope"></i> <strong>Email:</strong> chuapau20@gmail.com</li>
+                    <li><i class="fas fa-location-dot"></i> <strong>Address:</strong> Saranay District Guimba, Nueva Ecija</li>
+                </ul>
+            </div>
+
+            <!-- RIGHT COLUMN: Beginner Skills -->
+            <div>
+                <div class="section-title">
+                    <i class="fas fa-chart-line"></i> Beginner Skills
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>HTML</span><span>Beginner</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill fill-beginner"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Python</span><span>Beginner</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill fill-beginner"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Java</span><span>Beginner</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill fill-beginner"></div></div>
+                </div>
+                <div class="simple-note"><i class="fas fa-seedling"></i> currently building foundations · eager to grow</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SKILLS SECTION (simple & formal - more detailed) -->
+    <div id="skills" class="section-card">
+        <div class="section-title">
+            <i class="fas fa-laptop-code"></i> Technical Proficiencies
+        </div>
+        <p style="margin-bottom: 1.2rem; font-size: 0.85rem; color: #7b5b6b;">Foundational knowledge — continuous learning journey <i class="fas fa-heart accent-heart"></i></p>
+        <div class="skill-item">
+            <div class="skill-label"><span>HTML5 & CSS</span><span>Beginner · 30%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill fill-beginner"></div></div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-label"><span>Python</span><span>Beginner · 28%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill fill-beginner"></div></div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-label"><span>Java</span><span>Beginner · 25%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 25%;"></div></div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-label"><span>JavaScript (learning)</span><span>Beginner · 20%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 20%;"></div></div>
+        </div>
+        <div class="simple-note" style="margin-top: 1rem;"><i class="fas fa-graduation-cap"></i> "Every expert was once a beginner" — actively improving through projects</div>
+    </div>
+
+    <!-- INSPIRATION SECTION -->
+    <div id="inspiration" class="inspire-card" style="border-radius: 1.8rem;">
+        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+        <div class="section-title" style="margin-bottom: 0.3rem;"><i class="fas fa-sparkles"></i> What inspires me most</div>
+        <div class="inspire-text">
+            “What inspires me most is the ability to create something useful out of nothing. Writing code allows me to solve problems 
+            and build applications that can help people in their daily lives. I chose the IT field because I believe technology is the future, 
+            and I want to be part of the innovation that drives progress and makes life easier for everyone.”
+        </div>
+        <div style="margin-top: 1rem; text-align: right; font-family: 'Playfair Display', serif; font-style: italic; color: #b997a8;">
+            — Gian Paulie O. Chua
+        </div>
+    </div>
+
+    <!-- CONTACT SECTION (simple & formal) -->
+    <div id="contact" class="section-card">
+        <div class="section-title">
+            <i class="fas fa-address-card"></i> Get in Touch
+        </div>
+        <div class="contact-simple">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i> chuapau20@gmail.com
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone-alt"></i> +63 912 345 6789
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-github"></i> @gianpaulie
+            </div>
+        </div>
+        <div style="margin-top: 1.2rem; background: #faf0f5; border-radius: 40px; padding: 0.8rem; text-align: center;">
+            <i class="fas fa-map-pin"></i> Saranay District, Guimba, Nueva Ecija, Philippines
+        </div>
+        <p style="font-size: 0.75rem; margin-top: 1rem; text-align: center; color: #a27e8e;">
+            <i class="fas fa-clock"></i> Open to collaborations & internships — let's connect!
+        </p>
+    </div>
+
+    <footer>
+        <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 0.6rem;">
+            <span><i class="fas fa-envelope"></i> chuapau20@gmail.com</span>
+            <span><i class="fas fa-map-marker-alt"></i> Guimba, Nueva Ecija</span>
+            <span><i class="fab fa-linkedin"></i> Gian Paulie Chua</span>
+        </div>
+        <div>© 2026 Gian Paulie O. Chua — Personal portfolio · aspiring web developer</div>
+        <div class="flourish" style="margin-top: 0.4rem;">✧  code with heart  ✧  build the future  ✧</div>
+    </footer>
+</div>
+
+<script>
+    // Smooth scroll to sections when clicking index buttons
+    document.querySelectorAll('.index-link').forEach(button => {
+        button.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('data-section');
+            if (targetId) {
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
